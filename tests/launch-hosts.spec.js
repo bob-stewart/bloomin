@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
 
+const garden = {
+  host: 'bloom.gdn',
+  title: 'Bloom Garden',
+  cta: 'Choose a Seed Packet',
+  role: 'Garden metaphor / visual ecosystem / living symbolic home',
+  theme: 'garden'
+};
+
 const hostCases = [
   {
     host: 'bloomin.institute',
@@ -22,13 +30,8 @@ const hostCases = [
     role: 'Philosophy / public invitation',
     theme: 'giving'
   },
-  {
-    host: 'bloom.gdn',
-    title: 'Bloom Garden',
-    cta: 'Choose a Seed Packet',
-    role: 'Garden metaphor / visual ecosystem / living symbolic home',
-    theme: 'garden'
-  }
+  garden,
+  { ...garden, host: 'bloomgarden.ai' }
 ];
 
 const allowedHosts = [
@@ -104,12 +107,19 @@ for (const site of hostCases) {
     await expect(
       page
         .locator('#hero')
-        .getByRole('link', { name: site.host === 'bloom.gdn' ? 'Enter the Garden' : 'Plant a Seed', exact: true })
+        .getByRole('link', { name: site.theme === 'garden' ? 'Enter the Garden' : 'Plant a Seed', exact: true })
     ).toBeVisible();
     await expect(page.locator('.site')).toHaveClass(new RegExp(`site-${site.theme}`));
     await expect(page.getByText(site.role, { exact: true }).first()).toBeVisible();
 
-    if (site.host === 'bloom.gdn') {
+    const cards = page.locator('#ecosystem .siteCard');
+    await expect(cards).toHaveCount(4);
+    await expect(page.locator('#ecosystem .siteCard[aria-current="page"]')).toHaveAttribute(
+      'href',
+      `https://${site.theme === 'garden' ? garden.host : site.host}`
+    );
+
+    if (site.theme === 'garden') {
       await expect(page.getByText('Choose a seed packet. Keep the first conversation yours.')).toBeVisible();
       await expect(page.getByText('buried dreams, weathered strength', { exact: false })).toBeVisible();
       await expect(page.getByText('craft, memory, and belonging', { exact: false })).toBeVisible();
@@ -221,6 +231,20 @@ for (const site of hostCases) {
     expect(clippedText).toEqual([]);
   });
 }
+
+for (const site of hostCases) {
+  test(`www.${site.host} normalizes to its own doorway`, async ({ page }) => {
+    await page.goto(`http://www.${site.host}:4173/`);
+    await expect(page.getByRole('heading', { name: site.title, level: 1 })).toBeVisible();
+    await expect(page.locator('#eden')).toContainText(`Doorway: ${site.host}`);
+  });
+}
+
+test('the Railway hostname retains its shared preview', async ({ page }) => {
+  await page.goto('http://bloomin-production.up.railway.app:4173/');
+  await expect(page.getByRole('heading', { name: "Keep Bloomin'", level: 1 })).toBeVisible();
+  await expect(page.locator('#eden')).toContainText('Doorway: bloomin-production.up.railway.app');
+});
 
 test('bloom.gdn keeps bloom imagery visible when motion is reduced', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

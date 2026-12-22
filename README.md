@@ -9,6 +9,10 @@ shared ecosystem.
 - `bloomin.foundation` - stewardship, grants, Honor Good, and public benefit
 - `bloom.gdn` - garden metaphor, visual ecosystem, and symbolic home
 
+`bloomgarden.ai` also opens Bloom Garden. The site map keeps one Garden card
+linking to `bloom.gdn`. Eden attributes a consented return to the hostname
+the visitor used, stripping only a leading `www.`.
+
 ## Phase 1: Embodied Presence
 
 Phase 1 evolves the launch bundle from a deployment seed into a calmer living
@@ -100,4 +104,4 @@ guardrails.
 
 The Railway path remains unchanged at the command level: build with
 `npm run build`, start with `npm start`, and serve the same hostname-aware
-bundle for all four domains.
+bundle for all four sites and the Garden alias.

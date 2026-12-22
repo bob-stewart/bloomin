@@ -10,7 +10,9 @@ const launchHosts = [
   'bloom.giving',
   'www.bloom.giving',
   'bloom.gdn',
-  'www.bloom.gdn'
+  'www.bloom.gdn',
+  'bloomgarden.ai',
+  'www.bloomgarden.ai'
 ];
 
 export default defineConfig({

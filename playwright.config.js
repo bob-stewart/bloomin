@@ -9,7 +9,9 @@ const hostResolverRules = [
   'MAP bloom.giving 127.0.0.1',
   'MAP www.bloom.giving 127.0.0.1',
   'MAP bloom.gdn 127.0.0.1',
-  'MAP www.bloom.gdn 127.0.0.1'
+  'MAP www.bloom.gdn 127.0.0.1',
+  'MAP bloomgarden.ai 127.0.0.1',
+  'MAP www.bloomgarden.ai 127.0.0.1'
 ].join(',');
 
 export default defineConfig({
