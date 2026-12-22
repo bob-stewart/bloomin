@@ -7,7 +7,7 @@ Verify the hostname-aware Vite/React sites for:
 - `bloom.giving`
 - `bloomin.institute`
 - `bloomin.foundation`
-- `bloom.gdn`
+- `bloom.gdn` and its alias `bloomgarden.ai`
 
 ## Local Verification
 
@@ -43,6 +43,8 @@ The Playwright smoke suite covers:
 
 - All accepted Railway/custom hostnames return HTTP 200 from preview.
 - Each primary domain renders its hostname-specific identity.
+- Both Garden hosts select the same Garden card and report their own hostname
+  on consented label returns. The Railway hostname retains the shared preview.
 - The hero section renders a real bloom/apothecary image plus lightweight SVG
   circulation art.
 - Eden renders the private apothecary seed-packet path and supporting seed image.
@@ -71,7 +73,7 @@ The Playwright smoke suite covers:
 2. Confirm Railway builds with `npm run build`.
 3. Confirm Railway starts with `npm start`.
 4. Confirm the app service has `DATABASE_URL` and `OPENROUTER_API_KEY` set.
-5. Confirm all four custom domains remain attached to the Railway service.
+5. Confirm the four primary domains and Garden alias are attached to Railway.
 6. Verify DNS records at Cloudflare still match Railway's domain instructions.
 7. Probe `/api/health` and confirm Eden storage and OpenRouter are configured.
 8. Submit one consented live `RETURN_SEED_V1` probe and confirm the response is

@@ -85,6 +85,7 @@ const sites = [
   {
     id: 'garden',
     host: 'bloom.gdn',
+    aliases: ['bloomgarden.ai'],
     kicker: 'Garden / apothecary / living home',
     title: 'Bloom Garden',
     role: 'Garden metaphor / visual ecosystem / living symbolic home',
@@ -129,7 +130,12 @@ const defaultSite = {
   ]
 };
 
-const siteByHost = Object.fromEntries(sites.map((site) => [site.host, site]));
+// Keep one card per site and attribute Eden returns to the hostname used.
+const siteByHost = Object.fromEntries(
+  sites.flatMap((site) =>
+    [site.host, ...(site.aliases ?? [])].map((host) => [host, { ...site, host }])
+  )
+);
 
 const motionSteps = ['Root', 'Ground', 'Flow', 'Shine', 'Love', 'Say', 'See', 'Know'];
 
